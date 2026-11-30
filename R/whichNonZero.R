@@ -22,6 +22,7 @@
 #' @export
 #' @importFrom SparseArray nzwhich nzvals
 whichNonZero <- function(x, ...) {
+    .Deprecated()
     idx <- nzwhich(x, arr.ind=TRUE)
     vals <- nzvals(x)
     list(i=idx[,1], j=idx[,2], x=vals)

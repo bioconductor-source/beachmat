@@ -73,6 +73,7 @@
 #' @export
 #' @importFrom DelayedArray getAutoBPPARAM
 colBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=getAutoBPPARAM()) {
+    .Deprecated()
     .blockApply2(x, FUN=FUN, ..., grid=grid, coerce.sparse=coerce.sparse, BPPARAM=BPPARAM, beachmat_by_row=FALSE)
 }
 
@@ -80,6 +81,7 @@ colBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=ge
 #' @rdname colBlockApply
 #' @importFrom DelayedArray getAutoBPPARAM
 rowBlockApply <- function(x, FUN, ..., grid=NULL, coerce.sparse=TRUE, BPPARAM=getAutoBPPARAM()) {
+    .Deprecated()
     .blockApply2(x, FUN=FUN, ..., grid=grid, coerce.sparse=coerce.sparse, BPPARAM=BPPARAM, beachmat_by_row=TRUE)
 }
 

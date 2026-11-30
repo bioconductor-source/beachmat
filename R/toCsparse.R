@@ -24,6 +24,7 @@
 #'
 #' @export
 toCsparse <- function(x) {
+    .Deprecated()
     if (is(x, "SparseMatrix")) {
         x <- as(x, "CsparseMatrix")
     }

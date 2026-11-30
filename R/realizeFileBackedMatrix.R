@@ -29,6 +29,7 @@
 #' @importFrom DelayedArray is_sparse
 #' @importClassesFrom Matrix sparseMatrix
 realizeFileBackedMatrix <- function(x) {
+    .Deprecated()
     if (isFileBackedMatrix(x) && getOption("beachmat.realizeFileBackedMatrix", TRUE)) {
         if (is_sparse(x)) {
             x <- as(x, "sparseMatrix")
@@ -46,6 +47,7 @@ realizeFileBackedMatrix <- function(x) {
 #' @importFrom DelayedArray seedApply 
 #' @importClassesFrom DelayedArray DelayedMatrix
 isFileBackedMatrix <- function(x) {
+    .Deprecated()
     if (!is(x, "DelayedMatrix")) {
         return(FALSE)
     }
