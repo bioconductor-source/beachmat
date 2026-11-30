@@ -2,6 +2,17 @@
 \title{beachmat News}
 \encoding{UTF-8}
 
+\section{Version 2.32.0}{\itemize{
+\item Deprecated functions associated with older versions of the \pkg{beachmat} C++ API.
+This includes \code{colBlockApply()}, \code{rowBlockApply()}, \code{realizeFileBackedMatrix()}, \code{toCsparse()} and \code{whichNonZero()}.
+
+\item Support SVT_SparseMatrix outputs in \code{tatami.realize()} via the new \code{as.svt=} option.
+This provides another option for realizing large sparse matrices that can't be handled by a dgCMatrix.
+
+\item Added \code{tatami.ranges()}, \code{tatami.medians.by.group()} and \code{tatami.variances.by.group()}.
+Also, \code{num.groups=} is now required in \code{tatami.sums.by.group()}.
+}}
+
 \section{Version 2.30.0}{\itemize{
 \item Added a \code{num.groups=} argument to \code{tatami.sums.by.group()}, so that we don't have to guess the number of groups.
 
