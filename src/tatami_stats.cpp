@@ -195,7 +195,7 @@ Rcpp::List tatami_variances_by_group(SEXP raw_input, Rcpp::IntegerVector group, 
     buf.mean.reserve(num_groups);
     buf.variance.reserve(num_groups);
     sanisizer::product<std::size_t>(stride, num_groups); // check that all offset calculations are safe.
-    for (auto i = static_cast<decltype(num_groups)>(0); i < num_groups; ++i) {
+    for (I<decltype(num_groups)> i = 0; i < num_groups; ++i) {
         const auto offset = sanisizer::product_unsafe<std::size_t>(i, stride);
         buf.mean.push_back(moutput.begin() + offset);
         buf.variance.push_back(voutput.begin() + offset);
@@ -238,7 +238,7 @@ Rcpp::NumericVector tatami_medians_by_group(SEXP raw_input, Rcpp::IntegerVector 
     auto output = create_output_matrix(stride, num_groups);
     auto ptrs = sanisizer::create<std::vector<double*> >(num_groups);
     sanisizer::product<std::size_t>(stride, num_groups); // check that product inside the loop is safe.
-    for (auto i = static_cast<decltype(num_groups)>(0); i < num_groups; ++i) {
+    for (I<decltype(num_groups)> i = 0; i < num_groups; ++i) {
         ptrs[i] = output.begin() + sanisizer::product_unsafe<std::size_t>(i, stride);
     }
 

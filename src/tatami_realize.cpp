@@ -9,13 +9,13 @@
 
 #include "utils.h"
 
-SEXP tatami_realize_svt_from_row(const tatami::NumericMatrix& mat, int threads) {
+SEXP tatami_realize_svt_from_row(const Rtatami::NumericMatrix& mat, int threads) {
     const auto primary = mat.ncol();
     const auto secondary = mat.nrow();
 
-    auto vbuffers = tatami::create_container_of_Index_size<std::vector<std::vector<double> > >(secondary);
-    auto ibuffers = tatami::create_container_of_Index_size<std::vector<std::vector<int> > >(secondary);
-    auto ranges = tatami::create_container_of_Index_size<std::vector<tatami::SparseRange<double, int> > >(secondary);
+    auto vbuffers = tatami::create_container_of_Index_size<std::vector<std::vector<Rtatami::Value> > >(secondary);
+    auto ibuffers = tatami::create_container_of_Index_size<std::vector<std::vector<Rtatami::Index> > >(secondary);
+    auto ranges = tatami::create_container_of_Index_size<std::vector<tatami::SparseRange<Rtatami::Value, Rtatami::Index> > >(secondary);
 
     tatami::parallelize([&](const int, const int start, const int len) -> void {
         auto ext = tatami::consecutive_extractor<true>(mat, true, start, len);
@@ -109,13 +109,13 @@ SEXP tatami_realize_svt_from_row(const tatami::NumericMatrix& mat, int threads) 
     return output;
 }
 
-SEXP tatami_realize_svt_from_column(const tatami::NumericMatrix& mat, int threads) {
+SEXP tatami_realize_svt_from_column(const Rtatami::NumericMatrix& mat, int threads) {
     const auto primary = mat.ncol();
     const auto secondary = mat.nrow();
 
     auto ext = tatami::consecutive_extractor<true>(mat, false, 0, primary);
-    auto vbuffer = tatami::create_container_of_Index_size<std::vector<double> >(secondary);
-    auto ibuffer = tatami::create_container_of_Index_size<std::vector<int> >(secondary);
+    auto vbuffer = tatami::create_container_of_Index_size<std::vector<Rtatami::Value> >(secondary);
+    auto ibuffer = tatami::create_container_of_Index_size<std::vector<Rtatami::Index> >(secondary);
     tatami::cast_Index_to_container_size<Rcpp::NumericVector>(secondary);
     tatami::cast_Index_to_container_size<Rcpp::IntegerVector>(secondary);
 
@@ -183,11 +183,11 @@ SEXP tatami_realize_svt_from_column(const tatami::NumericMatrix& mat, int thread
     return output;
 }
 
-SEXP tatami_realize_dgc(const tatami::NumericMatrix& mat, int threads) {
+SEXP tatami_realize_dgc(const Rtatami::NumericMatrix& mat, int threads) {
     tatami::RetrieveFragmentedSparseContentsOptions options;
     options.two_pass = false;
     options.num_threads = threads;
-    auto frag = tatami::retrieve_fragmented_sparse_contents<double, int>(mat, false, options);
+    auto frag = tatami::retrieve_fragmented_sparse_contents<Rtatami::Value, Rtatami::Index>(mat, false, options);
     const auto& store_v = frag.value;
     const auto& store_i = frag.index;
 

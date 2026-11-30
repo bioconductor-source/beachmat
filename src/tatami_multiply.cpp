@@ -97,7 +97,7 @@ Rcpp::NumericVector tatami_multiply_columns(SEXP raw_input, Rcpp::NumericMatrix 
         const auto common_dim = other.cols();
         const auto num_other = other.rows();
 
-        tatami::DelayedTranspose<double, int> alt(input->ptr);
+        tatami::DelayedTranspose<Rtatami::Value, Rtatami::Index> alt(input->ptr);
         if (!sanisizer::is_equal(common_dim, alt.ncol())) {
             throw std::runtime_error("number of columns of 'vals' does not match the number of rows of 'x'");
         }

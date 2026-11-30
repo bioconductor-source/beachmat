@@ -2,6 +2,8 @@
 #include "Rcpp.h"
 #include "tatami/tatami.hpp"
 
+#include "utils.h"
+
 #include <vector>
 #include <memory>
 
@@ -25,18 +27,18 @@ SEXP apply_delayed_subset(SEXP raw_input, Rcpp::IntegerVector subset, bool row) 
 SEXP apply_delayed_transpose(SEXP raw_input) {
     Rtatami::BoundNumericPointer input(raw_input);
     auto output = Rtatami::new_BoundNumericMatrix();
-    output->ptr.reset(new tatami::DelayedTranspose<double, int>(input->ptr));
+    output->ptr.reset(new tatami::DelayedTranspose<Rtatami::Value, Rtatami::Index>(input->ptr));
     output->original = input->original; // copying the reference to propagate GC protection.
     return output;
 }
 
 //[[Rcpp::export(rng=false)]]
 SEXP apply_delayed_bind(Rcpp::List input, bool row) {
-    std::vector<std::shared_ptr<tatami::NumericMatrix> > collected;
+    std::vector<std::shared_ptr<Rtatami::NumericMatrix> > collected;
     collected.reserve(input.size());
     Rcpp::List protectorate(input.size());
 
-    for (decltype(input.size()) i = 0, end = input.size(); i < end; ++i) {
+    for (I<decltype(input.size())> i = 0, end = input.size(); i < end; ++i) {
         Rcpp::RObject current = input[i];
         Rtatami::BoundNumericPointer curptr(current);
         protectorate[i] = curptr->original;
@@ -44,7 +46,7 @@ SEXP apply_delayed_bind(Rcpp::List input, bool row) {
     }
 
     auto output = Rtatami::new_BoundNumericMatrix();
-    output->ptr.reset(new tatami::DelayedBind<double, int>(std::move(collected), row));
+    output->ptr.reset(new tatami::DelayedBind<Rtatami::Value, Rtatami::Index>(std::move(collected), row));
     output->original = protectorate; // propagate protection for all child objects by copying references.
     return output;
 }

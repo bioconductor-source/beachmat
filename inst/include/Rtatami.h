@@ -14,17 +14,32 @@
 namespace Rtatami {
 
 /**
+ * Integer type of the row/column indices.
+ */
+typedef int Index;
+
+/**
+ * Numeric type of the matrix values.
+ */
+typedef double Value;
+
+/**
+ * Alias for the standard numeric matrix to be used throughout **beachmat**.
+ */
+typedef tatami::Matrix<Value, Index> NumericMatrix;
+
+/**
  * @brief Pointer to a **tatami** numeric matrix.
  *
- * The `tatami::NumericMatrix` is allowed to hold views on R-owned data, to avoid copies when moving from R to C++.
+ * The `NumericMatrix` is allowed to hold views on R-owned data, to avoid copies when moving from R to C++.
  * However, if garbage collection occurs on the R-owned data, the use of that data in C++ becomes invalid.
  * To avoid this, we hold the original R objects to protect them from R's garbage collector until this object is also destroyed.
  */
 struct BoundNumericMatrix {
     /**
-     * Pointer to a `tatami::NumericMatrix`.
+     * Pointer to a `NumericMatrix`.
      */
-    std::shared_ptr<tatami::NumericMatrix> ptr;
+    std::shared_ptr<NumericMatrix> ptr;
 
     /**
      * The original R object.
@@ -32,9 +47,9 @@ struct BoundNumericMatrix {
     Rcpp::RObject original;
 
     /**
-     * @return Raw pointer to a `tatami::NumericMatrix`.
+     * @return Raw pointer to a `NumericMatrix`.
      */
-    const tatami::NumericMatrix* get() const { return ptr.get(); } 
+    const NumericMatrix* get() const { return ptr.get(); } 
 };
 
 /**

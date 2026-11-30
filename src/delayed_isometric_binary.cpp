@@ -16,43 +16,43 @@ SEXP apply_delayed_binary_operation(SEXP left_input, SEXP right_input, std::stri
     protectorate[0] = left->original;
     protectorate[1] = right->original;
 
-    std::shared_ptr<tatami::DelayedBinaryIsometricOperationHelper<double, double, int> > opptr;
+    std::shared_ptr<tatami::DelayedBinaryIsometricOperationHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index> > opptr;
     if (op == "+") {
-        opptr.reset(new tatami::DelayedBinaryIsometricAddHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricAddHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "-") {
-        opptr.reset(new tatami::DelayedBinaryIsometricSubtractHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricSubtractHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "*") {
-        opptr.reset(new tatami::DelayedBinaryIsometricMultiplyHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricMultiplyHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "/") {
-        opptr.reset(new tatami::DelayedBinaryIsometricDivideHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricDivideHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "%/%") {
-        opptr.reset(new tatami::DelayedBinaryIsometricIntegerDivideHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricIntegerDivideHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "^") {
-        opptr.reset(new tatami::DelayedBinaryIsometricPowerHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricPowerHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "%%") {
-        opptr.reset(new tatami::DelayedBinaryIsometricModuloHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricModuloHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "==") {
-        opptr.reset(new tatami::DelayedBinaryIsometricEqualHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricEqualHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "!=") {
-        opptr.reset(new tatami::DelayedBinaryIsometricNotEqualHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricNotEqualHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == ">") {
-        opptr.reset(new tatami::DelayedBinaryIsometricGreaterThanHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricGreaterThanHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "<") {
-        opptr.reset(new tatami::DelayedBinaryIsometricLessThanHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricLessThanHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == ">=") {
-        opptr.reset(new tatami::DelayedBinaryIsometricGreaterThanOrEqualHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricGreaterThanOrEqualHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "<=") {
-        opptr.reset(new tatami::DelayedBinaryIsometricLessThanOrEqualHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricLessThanOrEqualHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "&") {
-        opptr.reset(new tatami::DelayedBinaryIsometricBooleanAndHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricBooleanAndHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "|") {
-        opptr.reset(new tatami::DelayedBinaryIsometricBooleanOrHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedBinaryIsometricBooleanOrHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else {
         throw std::runtime_error("unknown delayed binary operation '" + op + "'");
     }
 
     auto output = Rtatami::new_BoundNumericMatrix();
-    output->ptr.reset(new tatami::DelayedBinaryIsometricOperation<double, double, int>(left_shared, right_shared, std::move(opptr)));
+    output->ptr.reset(new tatami::DelayedBinaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(left_shared, right_shared, std::move(opptr)));
     output->original = protectorate; // propagate protection for all child objects by copying references.
     return output;
 }

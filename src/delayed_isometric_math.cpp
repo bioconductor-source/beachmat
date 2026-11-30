@@ -12,11 +12,26 @@ SEXP apply_delayed_log(SEXP raw_input, double base) {
     Rtatami::BoundNumericPointer input(raw_input);
     auto output = Rtatami::new_BoundNumericMatrix();
     if (base == 2) {
-        output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<double, double, int>(input->ptr, std::make_shared<tatami::DelayedUnaryIsometricLog2Helper<double, double, int> >()));
+        output->ptr.reset(
+            new tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(
+                input->ptr,
+                std::make_shared<tatami::DelayedUnaryIsometricLog2Helper<Rtatami::Value, Rtatami::Value, Rtatami::Index> >()
+            )
+        );
     } else if (base == 10) {
-        output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<double, double, int>(input->ptr, std::make_shared<tatami::DelayedUnaryIsometricLog10Helper<double, double, int> >()));
+        output->ptr.reset(
+            new tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(
+                input->ptr,
+                std::make_shared<tatami::DelayedUnaryIsometricLog10Helper<Rtatami::Value, Rtatami::Value, Rtatami::Index> >()
+            )
+        );
     } else {
-        output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<double, double, int>(input->ptr, std::make_shared<tatami::DelayedUnaryIsometricCustomLogHelper<double, double, int, double> >(base)));
+        output->ptr.reset(
+            new tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(
+                input->ptr,
+                std::make_shared<tatami::DelayedUnaryIsometricCustomLogHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index, double> >(base)
+            )
+        );
     }
     output->original = input->original; // copying the reference to propagate GC protection.
     return output;
@@ -27,72 +42,72 @@ SEXP apply_delayed_unary_math(SEXP raw_input, const std::string& op) {
     Rtatami::BoundNumericPointer input(raw_input);
     auto iptr = input->ptr;
 
-    std::shared_ptr<tatami::DelayedUnaryIsometricOperationHelper<double, double, int> > opptr;
+    std::shared_ptr<tatami::DelayedUnaryIsometricOperationHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index> > opptr;
     if (op == "abs") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAbsHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricAbsHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "sign") {
-        opptr.reset(new tatami::DelayedUnaryIsometricSignHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricSignHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "sqrt") {
-        opptr.reset(new tatami::DelayedUnaryIsometricSqrtHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricSqrtHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "floor") {
-        opptr.reset(new tatami::DelayedUnaryIsometricFloorHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricFloorHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "ceiling") {
-        opptr.reset(new tatami::DelayedUnaryIsometricCeilingHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricCeilingHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "trunc") {
-        opptr.reset(new tatami::DelayedUnaryIsometricTruncHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricTruncHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "exp") {
-        opptr.reset(new tatami::DelayedUnaryIsometricExpHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricExpHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "expm1") {
-        opptr.reset(new tatami::DelayedUnaryIsometricExpm1Helper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricExpm1Helper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "log1p") {
-        opptr.reset(new tatami::DelayedUnaryIsometricLog1pHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricLog1pHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "cos") {
-        opptr.reset(new tatami::DelayedUnaryIsometricCosHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricCosHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "sin") {
-        opptr.reset(new tatami::DelayedUnaryIsometricSinHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricSinHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "tan") {
-        opptr.reset(new tatami::DelayedUnaryIsometricTanHelper<double, double, int>);
+        opptr.reset(new tatami::DelayedUnaryIsometricTanHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
     } else if (op == "cospi" || op == "sinpi" || op == "tanpi") {
-        auto tmp_ptr = std::make_shared<tatami::DelayedUnaryIsometricOperation<double, double, int> >(
+        auto tmp_ptr = std::make_shared<tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index> >(
             std::move(iptr),
-            std::make_shared<tatami::DelayedUnaryIsometricMultiplyScalarHelper<double, double, int, double> >(M_PI)
+            std::make_shared<tatami::DelayedUnaryIsometricMultiplyScalarHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index, double> >(M_PI)
         );
         iptr = std::move(tmp_ptr);
         if (op == "cospi") {
-            opptr.reset(new tatami::DelayedUnaryIsometricCosHelper<double, double, int>);
+            opptr.reset(new tatami::DelayedUnaryIsometricCosHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
         } else if (op == "sinpi") {
-            opptr.reset(new tatami::DelayedUnaryIsometricSinHelper<double, double, int>);
+            opptr.reset(new tatami::DelayedUnaryIsometricSinHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
         } else {
-            opptr.reset(new tatami::DelayedUnaryIsometricTanHelper<double, double, int>);
+            opptr.reset(new tatami::DelayedUnaryIsometricTanHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>);
         }
     } else if (op == "acos") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAcosHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAcosHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "asin") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAsinHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAsinHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "atan") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAtanHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAtanHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "cosh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricCoshHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricCoshHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "sinh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricSinhHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricSinhHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "tanh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricTanhHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricTanhHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "acosh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAcoshHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAcoshHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "asinh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAsinhHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAsinhHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "atanh") {
-        opptr.reset(new tatami::DelayedUnaryIsometricAtanhHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricAtanhHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "lgamma") {
-        opptr.reset(new tatami::DelayedUnaryIsometricLgammaHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricLgammaHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else if (op == "gamma") {
-        opptr.reset(new tatami::DelayedUnaryIsometricGammaHelper<double, double, int>());
+        opptr.reset(new tatami::DelayedUnaryIsometricGammaHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index>());
     } else {
         return(R_NilValue);
     }
 
     auto output = Rtatami::new_BoundNumericMatrix();
-    output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<double, double, int>(std::move(iptr), std::move(opptr)));
+    output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(std::move(iptr), std::move(opptr)));
     output->original = input->original; // copying the reference to propagate GC protection.
     return output;
 }
@@ -101,7 +116,12 @@ SEXP apply_delayed_unary_math(SEXP raw_input, const std::string& op) {
 SEXP apply_delayed_round(SEXP raw_input) {
     Rtatami::BoundNumericPointer input(raw_input);
     auto output = Rtatami::new_BoundNumericMatrix();
-    output->ptr.reset(new tatami::DelayedUnaryIsometricOperation<double, double, int>(input->ptr, std::make_shared<tatami::DelayedUnaryIsometricRoundHelper<double, double, int> >()));
+    output->ptr.reset(
+        new tatami::DelayedUnaryIsometricOperation<Rtatami::Value, Rtatami::Value, Rtatami::Index>(
+            input->ptr,
+            std::make_shared<tatami::DelayedUnaryIsometricRoundHelper<Rtatami::Value, Rtatami::Value, Rtatami::Index> >()
+        )
+    );
     output->original = input->original; // copying the reference to propagate GC protection.
     return output;
 }
